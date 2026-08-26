@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arpit Developer ⚡</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#050505;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+      radial-gradient(circle at 20% 20%,#173c5c 0,transparent 28%),
+      radial-gradient(circle at 80% 70%,#35133f 0,transparent 28%),
+      #050505;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:.12;
+    background-image:
+      linear-gradient(#00ffc855 1px,transparent 1px),
+      linear-gradient(90deg,#00ffc855 1px,transparent 1px);
+    background-size:45px 45px;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(12px);
+    background:#050505aa;
+    border-bottom:1px solid #ffffff15;
+    z-index:100;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00ffc3;
+}
+
+.logo span{
+    color:white;
+}
+
+nav a{
+    color:#ddd;
+    text-decoration:none;
+    margin-left:20px;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#00ffc3;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:100px 20px 50px;
+}
+
+.hero-content{
+    max-width:800px;
+    animation:appear 1.2s ease;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 16px;
+    border:1px solid #00ffc355;
+    border-radius:30px;
+    color:#00ffc3;
+    background:#00ffc310;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:clamp(45px,9vw,85px);
+    line-height:1;
+}
+
+h1 span{
+    color:#00ffc3;
+    text-shadow:0 0 30px #00ffc355;
+}
+
+.hero p{
+    margin:25px auto;
+    max-width:600px;
+    color:#aaa;
+    font-size:17px;
+    line-height:1.7;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:13px 24px;
+    border-radius:30px;
+    text-decoration:none;
+    color:#050505;
+    background:#00ffc3;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 25px #00ffc355;
+}
+
+.btn.secondary{
+    color:white;
+    background:#ffffff0d;
+    border:1px solid #ffffff22;
+}
+
+/* SECTIONS */
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:90px 25px;
+}
+
+.title{
+    font-size:35px;
+    margin-bottom:35px;
+}
+
+.title span{
+    color:#00ffc3;
+}
+
+/* ABOUT */
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card{
+    padding:28px;
+    border-radius:20px;
+    background:#ffffff08;
+    border:1px solid #ffffff12;
+    backdrop-filter:blur(10px);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:#00ffc344;
+}
+
+.card h3{
+    margin-bottom:14px;
+    color:#00ffc3;
+}
+
+.card p{
+    color:#aaa;
+    line-height:1.7;
+}
+
+/* SKILLS */
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.skill{
+    padding:11px 18px;
+    border-radius:25px;
+    background:#00ffc310;
+    border:1px solid #00ffc333;
+    color:#ddd;
+}
+
+/* PROJECTS */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.project{
+    padding:25px;
+    border-radius:20px;
+    background:#ffffff08;
+    border:1px solid #ffffff12;
+    transition:.3s;
+}
+
+.project:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px #00ffc318;
+}
+
+.project .icon{
+    font-size:35px;
+    margin-bottom:18px;
+}
+
+.project h3{
+    margin-bottom:10px;
+}
+
+.project p{
+    color:#999;
+    line-height:1.6;
+    font-size:14px;
+}
+
+/* TERMINAL */
+.terminal{
+    background:#080808;
+    border:1px solid #ffffff15;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 0 30px #000;
+}
+
+.terminal-top{
+    padding:12px 15px;
+    background:#111;
+    color:#777;
+}
+
+.terminal-body{
+    padding:25px;
+    font-family:monospace;
+    color:#00ffc3;
+    line-height:1.8;
+}
+
+.white{
+    color:white;
+}
+
+/* CONTACT */
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    color:#999;
+    margin:15px auto 25px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px 20px;
+    color:#777;
+    border-top:1px solid #ffffff10;
+}
+
+footer span{
+    color:#00ffc3;
+}
+
+/* ANIMATION */
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+@media(max-width:750px){
+
+    nav{
+        padding:16px 5%;
+    }
+
+    nav .links{
+        display:none;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .projects{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:70px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">
+        ＡＲＰＩＴ<span>⚡</span>
+    </div>
+
+    <div class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ⚡ Developer • Creator • Learner
+        </div>
+
+        <h1>
+            I'm <span>Arpit</span><br>
+            Developer.
+        </h1>
+
+        <p>
+            I turn ideas into code, experiments into projects,
+            and curiosity into new skills.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn">
+                🚀 View Projects
+            </a>
+
+            <a href="#contact" class="btn secondary">
+                📩 Contact Me
+            </a>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ABOUT -->
+<section id="about">
+
+    <h2 class="title">
+        About <span>Me</span>
+    </h2>
+
+    <div class="about">
+
+        <div class="card">
+
+            <h3>👨‍💻 Who I Am</h3>
+
+            <p>
+                Hi, I'm Arpit — a passionate coder who enjoys
+                creating things with technology. I love
+                experimenting with code, building creative
+                projects and learning something new every day.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>🎯 My Mindset</h3>
+
+            <p>
+                I believe the best way to learn programming is
+                by building. Every project teaches something new,
+                and every bug is another opportunity to improve.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+<section id="skills">
+
+    <h2 class="title">
+        My <span>Skills</span>
+    </h2>
+
+    <div class="skills">
+
+        <div class="skill">🐍 Python</div>
+        <div class="skill">🌐 HTML</div>
+        <div class="skill">🎨 CSS</div>
+        <div class="skill">⚡ JavaScript</div>
+        <div class="skill">💻 GitHub</div>
+        <div class="skill">🧠 Problem Solving</div>
+        <div class="skill">🔧 Debugging</div>
+        <div class="skill">🚀 Web Development</div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+
+    <h2 class="title">
+        My <span>Projects</span>
+    </h2>
+
+    <div class="projects">
+
+        <div class="project">
+            <div class="icon">❤️</div>
+            <h3>Love Animation</h3>
+            <p>
+                A creative animated webpage built with HTML,
+                CSS and JavaScript.
+            </p>
+        </div>
+
+        <div class="project">
+            <div class="icon">🐍</div>
+            <h3>Snake Game</h3>
+            <p>
+                A browser-based Snake Game with keyboard
+                controls and animated graphics.
+            </p>
+        </div>
+
+        <div class="project">
+            <div class="icon">📚</div>
+            <h3>Study Notes</h3>
+            <p>
+                Digital notes and study resources created
+                for learning and revision.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TERMINAL -->
+<section>
+
+    <h2 class="title">
+        <span>Developer</span> Mode
+    </h2>
+
+    <div class="terminal">
+
+        <div class="terminal-top">
+            ● ● ●
+        </div>
+
+        <div class="terminal-body">
+
+            <div>
+                <span class="white">$</span>
+                whoami
+            </div>
+
+            <div>
+                → ＡＲＰＩＴ ＤＥＶＥＬＯＰＥＲ
+            </div>
+
+            <div>
+                <span class="white">$</span>
+                status
+            </div>
+
+            <div>
+                → Learning... Building... Growing... 🚀
+            </div>
+
+            <div>
+                <span class="white">$</span>
+                next_goal
+            </div>
+
+            <div>
+                → Build something awesome.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+
+    <h2 class="title">
+        Let's <span>Connect</span> 🚀
+    </h2>
+
+    <p>
+        Got an idea, project or just want to say hello?
+    </p>
+
+    <div class="buttons">
+
+        <a class="btn"
+           href="mailto: arpitmaurya8924@gmail.com.">
+            📩 Email Me
+        </a>
+
+        <a class="btn secondary"
+           href="https://github.com/"
+           target="_blank">
+            💻 GitHub
+        </a>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    Built with ❤️ &lt;/&gt; by
+    <span>ＡＲＰＩＴ ＤＥＶＥＬＯＰＥＲ</span>
+
+</footer>
+
+</body>
+</html>
